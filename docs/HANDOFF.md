@@ -1,5 +1,7 @@
 # Gutta Caddy: project handoff
 
+> **Update 2026-12-13:** this document describes the design as handed over on 2026-12-10 (V13 body, V7 sliders). Work since then is the slider redesign in `slider-tests/` (v6 is the current test plate, not yet printed) and the owner decisions listed in the root `README.md`. Where the two differ, the README is newer.
+
 Read this first. It gives a new Claude conversation everything needed to continue work on **Gutta Caddy**, a 3D-printed
 endodontic chairside tool, without the original chat. Upload this whole folder (or its zip) to the new conversation.
 

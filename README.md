@@ -13,16 +13,18 @@ Printed on a Bambu Lab A1 with AMS Lite on a textured PEI plate.
 | Body | **V13**, 124.9 × 52.4 × 11.7 mm, three colours (navy body, white markings, orange caddy-bag U) |
 | Two-colour option | V12, 2 mm wider, much faster to print |
 | Sliders | V7 (only V7 sliders fit V7 and later bodies) |
-| Next step | **Print the slider test.** Click feel and retention have not been checked on a real print yet |
+| Next step | **Print slider test plate v6.** Nothing has been printed or sliced yet, so click feel and retention are unverified. The V13 body is on hold until the test picks a slider |
 | Slider favourite (before testing) | **C**: top click, slides on from the open end with a ratchet lock. Sliders stay one colour |
-| Latest slider test plate | [`slider-tests/v5/`](slider-tests/v5/), A/B/C sliders, C with a see-through arrowhead marker |
+| Latest slider test plate | [`slider-tests/v6/`](slider-tests/v6/): v5 plus a C rail printed face-down on supports, and C sliders in standard/firm × normal/short arrow |
+
+Last updated 2026-12-13. If you are an AI assistant picking this up, read [`AGENTS.md`](AGENTS.md) first.
 
 ## What's where
 
 | Folder | Contents |
 |---|---|
 | [`print_files/`](print_files/) | Ready-to-print Bambu Studio 3MF files: V13 body (3 colour), V12 body (2 colour), 32 V7 sliders, single-rail slider test |
-| [`slider-tests/`](slider-tests/) | Slider redesign test plates v1–v5 (3MF + previews + the scripts that made them). v5 is current |
+| [`slider-tests/`](slider-tests/) | Slider redesign test plates v1–v6 (3MF + previews + the scripts that made them). v6 is current |
 | [`source/`](source/) | Python pipeline that rebuilds V13 from the two original files, plus the final V13 meshes as numpy arrays |
 | [`originals/`](originals/) | The two original 3MF files the pipeline starts from (inputs only) |
 | [`previews/`](previews/) | Renders and mock-ups of V9, V12 and V13 |
@@ -40,9 +42,10 @@ Read [`docs/HANDOFF.md`](docs/HANDOFF.md) for the geometry, the reasons behind e
 | v2 | Engineering pass: C became slide-on (its walls could not flex enough to snap on). B2 and C2 slide in from the open end with a ratchet tooth and stop wall. Standard (0.84 mm) and firm (1.00 mm, dot) springs |
 | v3 | C2 with two recessed arrowhead index marks |
 | v4 | C2 with a V notch cut through each side wall at the index, so the navy body shows through |
-| v5 | **Current.** See-through arrowheads, base toward the centre and point at the edge |
+| v5 | See-through arrowheads, base toward the centre and point at the edge |
+| v6 | **Current, the one to print.** Every v5 part unchanged, plus (1) one C rail printed face-down with per-object supports, because on the real body one face prints down and C's grooves land on supports, and (2) C sliders one of each: standard and firm spring, each with the v5 arrow and with a short arrow (0.2 mm shorter, leaves more wall at the index, marked by a small side dot) |
 
-None of these has been printed yet. Spring stiffness is estimated, not measured. There are no full B2/C2 body print files yet; the body mock-ups in `slider-tests/v2/` are visual only.
+None of these has been printed or opened in Bambu Studio yet. Spring stiffness is estimated, not measured. On v6, check in the slice preview that supports appear only under the face-down rail (the per-object support setting is untested). There are no full B2/C2 body print files yet; the body mock-ups in `slider-tests/v2/` are visual only.
 
 ## Rebuilding from source
 
@@ -61,9 +64,17 @@ The scripts under `slider-tests/` and `marketing/` were written as one-off worki
 
 ## Open items
 
-- Print and evaluate the v5 slider test plate, then build full body files for the chosen slider.
+- Print and evaluate the v6 slider test plate, then build full body files for the chosen slider (no C body file exists yet; the C body would be about 48.4 mm wide instead of 52.4).
 - PETG print profiles (not done).
 - Before selling: trademark decision (see [`docs/name-check.md`](docs/name-check.md)), domain, and the flyer placeholders (website, email, price).
+
+## Owner decisions so far
+
+- Favourite slider before testing is **C** (top click, compact, no debris trap). The test print decides.
+- Sliders must be **one colour**. The index mark is a see-through cutout, not a second filament. Fallback if strength is a worry: a plain straight see-through line. Never weaken the slider for looks.
+- Any footprint saved comes off the tool's real dimensions, never left as blank space.
+- From the whole-tool review ([figures](docs/whole-tool-review/)), declined: opening the roofed passages between wells (they are easy to see through and clean), a support-interface material (no second plastic), switching to PETG for now, and moving the RINSE lettering onto the face. Still unanswered: a true-size cone gauge between wells, a tray grip, and the side lettering colour count.
+- Working style: previews or options before branding changes, small exact changes, small footprint, a test print before any full print.
 
 ## Licence
 
